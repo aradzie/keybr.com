@@ -14,6 +14,12 @@ export class Language implements EnumItem {
     /* direction= */ "ltr",
     /* alphabet= */ "абвгдежзійклмнопрстуўфхцчшыьэюя",
   );
+  static readonly BG = new Language(
+    /* id= */ "bg",
+    /* script= */ "cyrillic",
+    /* direction= */ "ltr",
+    /* alphabet= */ "абвгдежзийклмнопрстуфхцчшщъьюя",
+  );
   static readonly BR = new Language(
     /* id= */ "br",
     /* script= */ "latin",
@@ -210,6 +216,7 @@ export class Language implements EnumItem {
   static readonly ALL = new Enum<Language>(
     Language.AR,
     Language.BE,
+    Language.BG,
     Language.BR,
     Language.CS,
     Language.DA,

@@ -1,6 +1,7 @@
 import { Language } from "@keybr/keyboard";
 import AR from "./blacklist-ar.json" with { type: "json" };
 import BE from "./blacklist-be.json" with { type: "json" };
+import BG from "./blacklist-bg.json" with { type: "json" };
 import DE from "./blacklist-de.json" with { type: "json" };
 import EN from "./blacklist-en.json" with { type: "json" };
 import ES from "./blacklist-es.json" with { type: "json" };
@@ -26,6 +27,7 @@ const blacklistByLanguage = ((items: [Language, string[]][]) =>
   ))([
   [Language.AR, AR],
   [Language.BE, BE],
+  [Language.BG, BG],
   [Language.DE, DE],
   [Language.EN, EN],
   [Language.ES, ES],
