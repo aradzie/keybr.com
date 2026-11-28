@@ -177,8 +177,8 @@
 - `0xbc`: Armenian/Armenian Phonetic
 - `0xbd`: Armenian/Armenian Typewriter
 - `0xbe`: Armenian/Armenian Eastern
-- `0xbf`:
-- `0xc0`:
+- `0xbf`: Bulgarian/Bulgaria (БДС)
+- `0xc0`: Bulgarian/Bulgaria (БДС 2006)
 - `0xc1`:
 - `0xc2`:
 - `0xc3`:
@@ -243,7 +243,7 @@
 - `0xfe`:
 - `0xff`:
 
-98 allocated identifiers
+100 allocated identifiers
 
-142 free identifiers
+140 free identifiers
 

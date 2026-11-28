@@ -15,6 +15,8 @@ import { Layout } from "./layout.ts";
 import { LAYOUT_AR_SA } from "./layout/ar_sa.ts";
 import { LAYOUT_AR_SA_102 } from "./layout/ar_sa_102.ts";
 import { LAYOUT_BE_BY } from "./layout/be_by.ts";
+import { LAYOUT_BG_BG } from "./layout/bg_bg.ts";
+import { LAYOUT_BG_BG_2006 } from "./layout/bg_bg_2006.ts";
 import { LAYOUT_BR_CHWERTY_MATHS } from "./layout/br_chwerty_maths.ts";
 import { LAYOUT_CS_CZ } from "./layout/cs_cz.ts";
 import { LAYOUT_DA_DK } from "./layout/da_dk.ts";
@@ -120,6 +122,8 @@ const layouts = new Map<Layout, CharacterDict>([
   [Layout.AR_SA, LAYOUT_AR_SA],
   [Layout.AR_SA_102, LAYOUT_AR_SA_102],
   [Layout.BE_BY, LAYOUT_BE_BY],
+  [Layout.BG_BG, LAYOUT_BG_BG],
+  [Layout.BG_BG_2006, LAYOUT_BG_BG_2006],
   [Layout.BR_CHWERTY_MATHS, LAYOUT_BR_CHWERTY_MATHS],
   [Layout.CS_CZ, LAYOUT_CS_CZ],
   [Layout.DA_DK, LAYOUT_DA_DK],

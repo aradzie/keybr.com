@@ -17,6 +17,13 @@ export async function loadWordList(language: Language): Promise<WordList> {
           { with: { type: "json" } }
         )
       ).default;
+    case Language.BG:
+      return (
+        await import(
+          /* webpackChunkName: "words-bg" */ "./data/words-bg.json",
+          { with: { type: "json" } }
+        )
+      ).default;
     case Language.BR:
       return (
         await import(

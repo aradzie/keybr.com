@@ -1,6 +1,7 @@
 import { Language } from "@keybr/keyboard";
 import AR from "@keybr/phonetic-model/assets/model-ar.data";
 import BE from "@keybr/phonetic-model/assets/model-be.data";
+import BG from "@keybr/phonetic-model/assets/model-bg.data";
 import BR from "@keybr/phonetic-model/assets/model-br.data";
 import CS from "@keybr/phonetic-model/assets/model-cs.data";
 import DA from "@keybr/phonetic-model/assets/model-da.data";
@@ -40,6 +41,8 @@ export function modelAssetPath(language: Language): string {
       return AR;
     case Language.BE:
       return BE;
+    case Language.BG:
+      return BG;
     case Language.BR:
       return BR;
     case Language.CS:

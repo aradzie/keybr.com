@@ -584,6 +584,36 @@ export class Layout implements XEnumItem {
       Geometry.MATRIX,
     ),
   );
+  static readonly BG_BG = new Layout(
+    /* id= */ "bg-bg",
+    /* xid= */ 0xbf,
+    /* name= */ "{BG} (БДС)",
+    /* family= */ "бдс",
+    /* language= */ Language.BG,
+    /* emulate= */ true,
+    /* geometries= */ new Enum(
+      Geometry.ISO_102,
+      Geometry.ISO_102_FULL,
+      Geometry.ANSI_101,
+      Geometry.ANSI_101_FULL,
+      Geometry.MATRIX,
+    ),
+  );
+  static readonly BG_BG_2006 = new Layout(
+    /* id= */ "bg-bg-2006",
+    /* xid= */ 0xc0,
+    /* name= */ "{BG} (БДС 2006)",
+    /* family= */ "бдс",
+    /* language= */ Language.BG,
+    /* emulate= */ true,
+    /* geometries= */ new Enum(
+      Geometry.ISO_102,
+      Geometry.ISO_102_FULL,
+      Geometry.ANSI_101,
+      Geometry.ANSI_101_FULL,
+      Geometry.MATRIX,
+    ),
+  );
   static readonly SV_SE = new Layout(
     /* id= */ "sv-se",
     /* xid= */ 0x80,
@@ -1500,6 +1530,8 @@ export class Layout implements XEnumItem {
     Layout.UK_UA,
     Layout.RU_RU,
     Layout.RU_STATICA_3X5,
+    Layout.BG_BG,
+    Layout.BG_BG_2006,
     Layout.TR_TR_Q,
     Layout.TR_TR_F,
     Layout.AR_SA,
