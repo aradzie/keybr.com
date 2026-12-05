@@ -41,6 +41,7 @@ export class GuidedLesson extends Lesson {
   override update(keyStatsMap: KeyStatsMap) {
     const alphabetSize = this.settings.get(lessonProps.guided.alphabetSize);
     const recoverKeys = this.settings.get(lessonProps.guided.recoverKeys);
+    const accuracyFirst = this.settings.get(lessonProps.guided.accuracyFirst);
 
     const letters = this.#getLetters();
 
@@ -53,6 +54,24 @@ export class GuidedLesson extends Lesson {
     const lessonKeys = new LessonKeys(
       letters.map((letter) => LessonKey.from(keyStatsMap.get(letter), target)),
     );
+
+    // The primary goal decides when a new key is unlocked.
+    // In the accuracy-first mode it is the target accuracy,
+    // otherwise it is the target speed.
+    const primaryOf = (key: LessonKey): number => {
+      if (accuracyFirst) {
+        return recoverKeys
+          ? (key.accuracyConfidence ?? 0)
+          : (key.bestAccuracyConfidence ?? 0);
+      } else {
+        return recoverKeys ? (key.confidence ?? 0) : (key.bestConfidence ?? 0);
+      }
+    };
+    const bestPrimaryOf = (key: LessonKey): number => {
+      return accuracyFirst
+        ? (key.bestAccuracyConfidence ?? 0)
+        : (key.bestConfidence ?? 0);
+    };
 
     for (const lessonKey of lessonKeys) {
       const includedKeys = lessonKeys.findIncludedKeys();
@@ -69,37 +88,36 @@ export class GuidedLesson extends Lesson {
         continue;
       }
 
-      if ((lessonKey.bestConfidence ?? 0) >= 1) {
+      if (bestPrimaryOf(lessonKey) >= 1) {
         // Must include all confident keys.
         lessonKeys.include(lessonKey.letter);
         continue;
       }
 
-      if (recoverKeys) {
-        if (includedKeys.every((key) => (key.confidence ?? 0) >= 1)) {
-          // Include a new key only when all the previous keys
-          // are now above the target speed.
-          lessonKeys.include(lessonKey.letter);
-          continue;
-        }
-      } else {
-        if (includedKeys.every((key) => (key.bestConfidence ?? 0) >= 1)) {
-          // Include a new key only when all the previous keys
-          // were once above the target speed.
-          lessonKeys.include(lessonKey.letter);
-          continue;
-        }
+      if (includedKeys.every((key) => primaryOf(key) >= 1)) {
+        // Include a new key only when all the previous keys
+        // meet the primary goal (accuracy or speed).
+        lessonKeys.include(lessonKey.letter);
+        continue;
       }
     }
 
-    // Find the least confident of all included keys and focus on it.
-    const confidenceOf = (key: LessonKey): number => {
-      return recoverKeys ? (key.confidence ?? 0) : (key.bestConfidence ?? 0);
-    };
-    const weakestKeys = lessonKeys
+    // Find the weakest of all included keys and focus on it.
+    // First focus on the keys which do not meet the primary goal.
+    let weakestKeys = lessonKeys
       .findIncludedKeys()
-      .filter((key) => confidenceOf(key) < 1)
-      .sort((a, b) => confidenceOf(a) - confidenceOf(b));
+      .filter((key) => primaryOf(key) < 1)
+      .sort((a, b) => primaryOf(a) - primaryOf(b));
+    if (weakestKeys.length === 0 && accuracyFirst) {
+      // All keys are accurate enough, now work on the secondary goal, speed.
+      const speedOf = (key: LessonKey): number => {
+        return recoverKeys ? (key.confidence ?? 0) : (key.bestConfidence ?? 0);
+      };
+      weakestKeys = lessonKeys
+        .findIncludedKeys()
+        .filter((key) => speedOf(key) < 1)
+        .sort((a, b) => speedOf(a) - speedOf(b));
+    }
     if (weakestKeys.length > 0) {
       lessonKeys.focus(weakestKeys[0].letter);
     }

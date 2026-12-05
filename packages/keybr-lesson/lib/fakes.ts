@@ -42,6 +42,57 @@ export function fakeKeyStatsMap(
   } as KeyStatsMap;
 }
 
+/**
+ * Makes fake key stats with the given accuracy and speed confidence.
+ * Each key gets a single sample with 100 key presses.
+ */
+export function fakeKeyStatsMapWithAccuracy(
+  settings: Settings,
+  items: [
+    letter: Letter,
+    accuracy: number | null,
+    confidence: number | null,
+  ][],
+): KeyStatsMap {
+  const target = new Target(settings);
+  const map = new Map<Letter, KeyStats>(
+    items.map(([letter, accuracy, confidence]) => {
+      const timeToType =
+        confidence == null
+          ? null
+          : speedToTime(target.targetSpeed) / confidence;
+      const samples =
+        accuracy == null || timeToType == null
+          ? []
+          : [
+              {
+                index: 0,
+                timeStamp: 0,
+                hitCount: 100,
+                missCount: Math.round(100 * (1 - accuracy)),
+                timeToType,
+                filteredTimeToType: timeToType,
+              },
+            ];
+      return [
+        letter,
+        {
+          letter,
+          samples,
+          timeToType,
+          bestTimeToType: timeToType,
+        } as KeyStats,
+      ];
+    }),
+  );
+  return {
+    letters: [...map.keys()],
+    results: [],
+    get: (letter) => map.get(letter),
+    [Symbol.iterator]: () => map.values(),
+  } as KeyStatsMap;
+}
+
 export function printLessonKeys(lessonKeys: LessonKeys) {
   return lessonKeys
     .findIncludedKeys()

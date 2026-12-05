@@ -20,6 +20,12 @@ export const lessonProps = {
       max: 1,
     }),
     recoverKeys: booleanProp("lesson.guided.recoverKeys", false),
+    /**
+     * When enabled (default), a new key is unlocked once the included keys
+     * reach the target accuracy, and the target speed becomes a secondary
+     * goal. When disabled, the original speed-based progression is used.
+     */
+    accuracyFirst: booleanProp("lesson.guided.accuracyFirst", true),
   } as const,
   wordList: {
     wordListSize: numberProp("lesson.wordList.wordListSize", 1000, {
@@ -58,5 +64,10 @@ export const lessonProps = {
   punctuators: numberProp("lesson.punctuators", 0, { min: 0, max: 1 }),
   repeatWords: numberProp("lesson.repeatWords", 1, { min: 1, max: 10 }),
   targetSpeed: numberProp("lesson.targetSpeed", 175, { min: 75, max: 750 }),
+  /** Target per-key accuracy, in percent. */
+  targetAccuracy: numberProp("lesson.targetAccuracy", 97, {
+    min: 80,
+    max: 100,
+  }),
   dailyGoal: numberProp("lesson.dailyGoal", 30, { min: 0, max: 120 }),
 } as const;

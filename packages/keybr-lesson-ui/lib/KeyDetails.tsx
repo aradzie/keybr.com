@@ -1,3 +1,4 @@
+import { useIntlNumbers } from "@keybr/intl";
 import { LearningRate, type LessonKey, Target } from "@keybr/lesson";
 import { timeToSpeed } from "@keybr/result";
 import { useSettings } from "@keybr/settings";
@@ -12,7 +13,9 @@ export const KeyDetails = ({ lessonKey }: { lessonKey: LessonKey }) => {
   const { formatMessage } = useIntl();
   const { formatSpeed, formatConfidence, formatLearningRate, speedUnitName } =
     useFormatter();
+  const { formatPercents } = useIntlNumbers();
   const { settings } = useSettings();
+  const { accuracy, bestAccuracy } = lessonKey;
   const { timeToType, bestTimeToType, confidence, bestConfidence } = lessonKey;
   if (
     timeToType != null &&
@@ -56,6 +59,32 @@ export const KeyDetails = ({ lessonKey }: { lessonKey: LessonKey }) => {
             <Value>
               {`${formatSpeed(timeToSpeed(bestTimeToType))}`}
               {` (${formatConfidence(bestConfidence)})`}
+            </Value>
+          }
+        />
+        <NameValue
+          name={
+            <Name
+              name={formatMessage({
+                id: "t_Key_accuracy",
+                defaultMessage: "Accuracy",
+              })}
+            />
+          }
+          value={
+            <Value>
+              {accuracy != null
+                ? formatPercents(accuracy, 1)
+                : formatMessage({
+                    id: "t_Uncertain",
+                    defaultMessage: "Uncertain",
+                  })}
+              {bestAccuracy != null
+                ? ` (${formatMessage({
+                    id: "t_Key_best_accuracy",
+                    defaultMessage: "best",
+                  })} ${formatPercents(bestAccuracy, 1)})`
+                : ""}
             </Value>
           }
         />

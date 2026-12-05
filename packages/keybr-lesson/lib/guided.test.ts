@@ -4,7 +4,11 @@ import { FakePhoneticModel } from "@keybr/phonetic-model";
 import { makeKeyStatsMap } from "@keybr/result";
 import { Settings } from "@keybr/settings";
 import { deepEqual, equal } from "rich-assert";
-import { fakeKeyStatsMap, printLessonKeys } from "./fakes.ts";
+import {
+  fakeKeyStatsMap,
+  fakeKeyStatsMapWithAccuracy,
+  printLessonKeys,
+} from "./fakes.ts";
 import { GuidedLesson } from "./guided.ts";
 import { LessonKey } from "./key.ts";
 import { lessonProps } from "./settings.ts";
@@ -261,14 +265,18 @@ describe("unlock keys", () => {
   const model = new FakePhoneticModel();
 
   function recoverOff(settings = new Settings()) {
-    settings = settings.set(lessonProps.guided.recoverKeys, false);
+    settings = settings
+      .set(lessonProps.guided.accuracyFirst, false)
+      .set(lessonProps.guided.recoverKeys, false);
 
     const lesson = new GuidedLesson(settings, keyboard, model, []);
     return { settings, lesson };
   }
 
   function recoverOn(settings = new Settings()) {
-    settings = settings.set(lessonProps.guided.recoverKeys, true);
+    settings = settings
+      .set(lessonProps.guided.accuracyFirst, false)
+      .set(lessonProps.guided.recoverKeys, true);
     const lesson = new GuidedLesson(settings, keyboard, model, []);
     return { settings, lesson };
   }
@@ -683,5 +691,82 @@ describe("unlock keys", () => {
         );
       });
     });
+  });
+});
+
+describe("unlock keys by accuracy", () => {
+  const letter1 = FakePhoneticModel.letter1;
+  const letter2 = FakePhoneticModel.letter2;
+  const letter3 = FakePhoneticModel.letter3;
+  const letter4 = FakePhoneticModel.letter4;
+  const letter5 = FakePhoneticModel.letter5;
+  const letter6 = FakePhoneticModel.letter6;
+  const letter7 = FakePhoneticModel.letter7;
+
+  const keyboard = loadKeyboard(Layout.EN_US);
+  const model = new FakePhoneticModel();
+  const settings = new Settings()
+    .set(lessonProps.guided.accuracyFirst, true)
+    .set(lessonProps.guided.recoverKeys, true)
+    .set(lessonProps.targetAccuracy, 95);
+
+  it("does not unlock while a key is inaccurate", () => {
+    const lesson = new GuidedLesson(settings, keyboard, model, []);
+    equal(
+      printLessonKeys(
+        lesson.update(
+          fakeKeyStatsMapWithAccuracy(settings, [
+            [letter1, 0.99, 0.5],
+            [letter2, 0.99, 0.5],
+            [letter3, 0.9, 2.0], // Fast but inaccurate.
+            [letter4, 0.99, 0.5],
+            [letter5, 0.99, 0.5],
+            [letter6, 0.99, 0.5],
+            [letter7, null, null],
+          ]),
+        ),
+      ),
+      "AB[C]DEF",
+    );
+  });
+
+  it("unlocks when all keys are accurate, even if slow", () => {
+    const lesson = new GuidedLesson(settings, keyboard, model, []);
+    equal(
+      printLessonKeys(
+        lesson.update(
+          fakeKeyStatsMapWithAccuracy(settings, [
+            [letter1, 0.99, 0.5],
+            [letter2, 0.99, 0.5],
+            [letter3, 0.99, 0.5],
+            [letter4, 0.99, 0.5],
+            [letter5, 0.99, 0.5],
+            [letter6, 0.99, 0.5],
+            [letter7, null, null],
+          ]),
+        ),
+      ),
+      "ABCDEF[G]",
+    );
+  });
+
+  it("focuses on speed when all keys are accurate", () => {
+    const lesson = new GuidedLesson(settings, keyboard, model, []);
+    equal(
+      printLessonKeys(
+        lesson.update(
+          fakeKeyStatsMapWithAccuracy(settings, [
+            [letter1, 0.99, 1.5],
+            [letter2, 0.99, 1.5],
+            [letter3, 0.99, 1.5],
+            [letter4, 0.99, 0.3], // The slowest key.
+            [letter5, 0.99, 1.5],
+            [letter6, 0.99, 1.5],
+            [letter7, 0.99, 1.5],
+          ]),
+        ),
+      ),
+      "ABC[D]EFG",
+    );
   });
 });

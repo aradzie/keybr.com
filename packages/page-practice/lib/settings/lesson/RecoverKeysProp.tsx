@@ -27,7 +27,7 @@ export function RecoverKeysProp(): ReactNode {
             label={formatMessage({
               id: "t_The_previous_keys_are_",
               defaultMessage:
-                "The previous keys are also above the target speed",
+                "The previous keys still meet the target (accuracy or speed)",
             })}
             checked={settings.get(lessonProps.guided.recoverKeys)}
             onChange={(value) => {

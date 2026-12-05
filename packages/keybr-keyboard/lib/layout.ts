@@ -1310,6 +1310,15 @@ export class Layout implements XEnumItem {
     /* emulate= */ true,
     /* geometries= */ new Enum(Geometry.MATRIX),
   );
+  static readonly EN_RACKET_CORNE_MATRIX = new Layout(
+    /* id= */ "en-racket-corne-matrix",
+    /* xid= */ 0xbf,
+    /* name= */ "Racket Corne (matrix)",
+    /* family= */ "racket-corne",
+    /* language= */ Language.EN,
+    /* emulate= */ true,
+    /* geometries= */ new Enum(Geometry.MATRIX),
+  );
   static readonly EN_MTGAP = new Layout(
     /* id= */ "en-mtgap",
     /* xid= */ 0xaa,
@@ -1425,6 +1434,7 @@ export class Layout implements XEnumItem {
     Layout.EN_NERPS,
     Layout.EN_NERPS_MATRIX,
     Layout.EN_NIGHT_MATRIX,
+    Layout.EN_RACKET_CORNE_MATRIX,
     Layout.EN_HANDS_DOWN_NEU,
     Layout.EN_HANDS_DOWN_PROMETHIUM,
     Layout.EN_HANDS_DOWN_PROMETHIUM_INVERTED,

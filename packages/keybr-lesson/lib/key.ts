@@ -1,11 +1,13 @@
 import { type Letter } from "@keybr/phonetic-model";
 import { type KeySample, type KeyStats, type KeyStatsMap } from "@keybr/result";
 import { type CodePoint } from "@keybr/unicode";
+import { keyAccuracy } from "./accuracy.ts";
 import { type Target } from "./target.ts";
 
 export class LessonKey implements KeyStats {
   static from(keyStats: KeyStats, target: Target): LessonKey {
     const { letter, samples, timeToType, bestTimeToType } = keyStats;
+    const { accuracy, bestAccuracy } = keyAccuracy(samples);
     return new LessonKey({
       letter,
       samples,
@@ -13,6 +15,10 @@ export class LessonKey implements KeyStats {
       bestTimeToType,
       confidence: target.confidence(timeToType),
       bestConfidence: target.confidence(bestTimeToType),
+      accuracy,
+      bestAccuracy,
+      accuracyConfidence: target.accuracyConfidence(accuracy),
+      bestAccuracyConfidence: target.accuracyConfidence(bestAccuracy),
     });
   }
 
@@ -22,6 +28,10 @@ export class LessonKey implements KeyStats {
   readonly bestTimeToType: number | null;
   readonly confidence: number | null;
   readonly bestConfidence: number | null;
+  readonly accuracy: number | null;
+  readonly bestAccuracy: number | null;
+  readonly accuracyConfidence: number | null;
+  readonly bestAccuracyConfidence: number | null;
   readonly isIncluded: boolean;
   readonly isFocused: boolean;
   readonly isForced: boolean;
@@ -33,6 +43,10 @@ export class LessonKey implements KeyStats {
     bestTimeToType,
     confidence,
     bestConfidence,
+    accuracy = null,
+    bestAccuracy = null,
+    accuracyConfidence = null,
+    bestAccuracyConfidence = null,
     isIncluded = false,
     isFocused = false,
     isForced = false,
@@ -43,6 +57,10 @@ export class LessonKey implements KeyStats {
     bestTimeToType: number | null;
     confidence: number | null;
     bestConfidence: number | null;
+    accuracy?: number | null;
+    bestAccuracy?: number | null;
+    accuracyConfidence?: number | null;
+    bestAccuracyConfidence?: number | null;
     isIncluded?: boolean;
     isFocused?: boolean;
     isForced?: boolean;
@@ -53,6 +71,10 @@ export class LessonKey implements KeyStats {
     this.bestTimeToType = bestTimeToType;
     this.confidence = confidence;
     this.bestConfidence = bestConfidence;
+    this.accuracy = accuracy;
+    this.bestAccuracy = bestAccuracy;
+    this.accuracyConfidence = accuracyConfidence;
+    this.bestAccuracyConfidence = bestAccuracyConfidence;
     this.isIncluded = isIncluded;
     this.isFocused = isFocused;
     this.isForced = isForced;
