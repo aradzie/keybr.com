@@ -1,5 +1,7 @@
 import { test } from "node:test";
+import { toCodePoints } from "@keybr/unicode";
 import { fail, isTrue } from "rich-assert";
+import { Language } from "./language.ts";
 import { Layout } from "./layout.ts";
 import { loadKeyboard } from "./load.ts";
 import { type KeyId } from "./types.ts";
@@ -111,3 +113,19 @@ for (const layout of Layout.ALL) {
     });
   }
 }
+
+test("en-us-intl covers Portuguese letters and accents", () => {
+  const codePoints = loadKeyboard(Layout.EN_US_INTL).getCodePoints();
+  for (const codePoint of Language.PT.alphabet) {
+    isTrue(
+      codePoints.has(codePoint),
+      `Missing Portuguese letter ${String.fromCodePoint(codePoint)}`,
+    );
+  }
+  for (const codePoint of toCodePoints("ÁÀÂÃÉÊÍÓÔÕÚÇ")) {
+    isTrue(
+      codePoints.has(codePoint),
+      `Missing Portuguese uppercase letter ${String.fromCodePoint(codePoint)}`,
+    );
+  }
+});
