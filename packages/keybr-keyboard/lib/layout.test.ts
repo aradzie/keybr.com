@@ -17,6 +17,12 @@ test("find layout", () => {
   equal(Layout.findLayout("fr-FR"), Layout.FR_FR);
   equal(Layout.findLayout("fr-CA"), Layout.FR_CA);
   equal(Layout.findLayout("fr-XX"), Layout.FR_FR);
+
+  equal(Layout.findLayout("pt"), Layout.PT_BR);
+  equal(Layout.findLayout("pt-BR"), Layout.PT_BR);
+  equal(Layout.findLayout("pt-PT"), Layout.PT_PT);
+  equal(Layout.findLayout("pt-XX"), Layout.PT_BR);
+  includes(Layout.selectableLayouts(Language.PT), Layout.EN_US_INTL);
 });
 
 test("find layouts for all languages", () => {

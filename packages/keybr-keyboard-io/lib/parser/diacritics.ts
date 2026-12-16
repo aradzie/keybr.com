@@ -3,6 +3,8 @@ import { type CodePoint, formatCodePoint } from "@keybr/unicode";
 import { type ParseResult } from "./types.ts";
 
 const forwardMap = new Map([
+  [/* QUOTATION MARK */ 0x0022, /* COMBINING DIAERESIS */ 0x0308],
+  [/* APOSTROPHE */ 0x0027, /* COMBINING ACUTE ACCENT */ 0x0301],
   [/* GRAVE ACCENT */ 0x0060, /* COMBINING GRAVE ACCENT */ 0x0300],
   [/* ACUTE ACCENT */ 0x00b4, /* COMBINING ACUTE ACCENT */ 0x0301],
   [/* CIRCUMFLEX ACCENT */ 0x005e, /* COMBINING CIRCUMFLEX ACCENT */ 0x0302],

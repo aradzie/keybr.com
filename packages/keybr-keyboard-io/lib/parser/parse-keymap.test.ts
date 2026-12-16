@@ -65,6 +65,25 @@ test("parse array with dead keys", () => {
   deepEqual(warnings, ["[KeyA] Invalid dead character: U+0021"]);
 });
 
+test("parse ASCII apostrophe and quotation mark dead keys", () => {
+  const { layout, warnings } = parseKeymap(
+    JSON.stringify({ Quote: ["*'", '*"'] }),
+  );
+  deepEqual(
+    [...layout],
+    [
+      new KeyCharacters(
+        "Quote",
+        { dead: /* COMBINING ACUTE ACCENT */ 0x0301 },
+        { dead: /* COMBINING DIAERESIS */ 0x0308 },
+        null,
+        null,
+      ),
+    ],
+  );
+  deepEqual(warnings, []);
+});
+
 test("parse array of empty characters", () => {
   const { layout, warnings } = parseKeymap(
     JSON.stringify({ KeyA: ["", "", 0x0000, null] }),
