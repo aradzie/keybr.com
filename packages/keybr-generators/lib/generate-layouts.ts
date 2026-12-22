@@ -16,6 +16,7 @@ for (const [id, layout] of [
   ["be_by", importCldr("cldr-keyboards-43.0/keyboards/windows/be-t-k0-windows.xml")],
   ["br_chwerty_maths", importKlc("layouts/br_chwerty_maths.klc")],
   ["cs_cz", importCldr("cldr-keyboards-43.0/keyboards/windows/cs-t-k0-windows.xml")],
+  ["cs_qwerty", importKeymap("layouts/cs_qwerty.json")],
   ["da_dk", importCldr("cldr-keyboards-43.0/keyboards/windows/da-t-k0-windows.xml")],
   ["de_adnw_but_xcv", importKeymap("layouts/de_adnw_but_xcv.json")],
   ["de_bone", importKeymap("layouts/de_bone.json")],

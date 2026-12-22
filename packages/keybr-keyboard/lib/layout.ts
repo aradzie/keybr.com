@@ -614,6 +614,21 @@ export class Layout implements XEnumItem {
       Geometry.MATRIX,
     ),
   );
+  static readonly CS_QWERTY = new Layout(
+    /* id= */ "cs-qwerty",
+    /* xid= */ 0xbf,
+    /* name= */ "{CZ} (QWERTY)",
+    /* family= */ "qwerty",
+    /* language= */ Language.CS,
+    /* emulate= */ false,
+    /* geometries= */ new Enum(
+      Geometry.ISO_102,
+      Geometry.ISO_102_FULL,
+      Geometry.ANSI_101,
+      Geometry.ANSI_101_FULL,
+      Geometry.MATRIX,
+    ),
+  );
   static readonly SL_SI = new Layout(
     /* id= */ "sl-si",
     /* xid= */ 0x82,
@@ -1451,6 +1466,7 @@ export class Layout implements XEnumItem {
     Layout.EL_GR,
     Layout.BR_CHWERTY_MATHS,
     Layout.CS_CZ,
+    Layout.CS_QWERTY,
     Layout.DA_DK,
     Layout.DE_DE,
     Layout.DE_CH,
