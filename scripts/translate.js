@@ -94,7 +94,8 @@ async function compileMessages() {
     );
     const messagesFile = messagesPath(locale);
     const messages = JSON.parse(
-      await compile([mergedTranslationsFile], {
+      // It is a glob pattern, so it must not have backslashes.
+      await compile([mergedTranslationsFile.replaceAll("\\", "/")], {
         ast: true,
         format,
       }),

@@ -41,6 +41,13 @@ sudo mkdir -p /etc/keybr
 sudo cp .env.example /etc/keybr/env
 ```
 
+On Windows, install [Git for Windows](https://gitforwindows.org/) and tell npm to run the scripts with its shell. Create
+the `.npmrc` file in the root directory of the repository with this line:
+
+```ini
+script-shell=C:\\Program Files\\Git\\bin\\bash.exe
+```
+
 Run basic sanity checks, compile, bundle and test the application:
 
 ```shell
