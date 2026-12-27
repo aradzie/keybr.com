@@ -1,10 +1,12 @@
-import { basename, extname, join } from "node:path";
+import { basename, extname, posix } from "node:path";
 import webpack from "webpack";
 
 const {
   Compilation,
   sources: { RawSource },
 } = webpack;
+
+const { join } = posix; // Asset URLs always use forward slashes.
 
 export class ManifestPlugin {
   static serialize({ entrypoints, assets }) {

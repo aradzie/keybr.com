@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
-import { mkdir, open, readFile, rename } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { threadId } from "node:worker_threads";
 import ts from "typescript";
 
 /**
@@ -49,18 +50,30 @@ export async function transpile(source, fileName) {
     }
     throw new Error(`Error transpiling file [${fileName}]`);
   }
+  await writeCache(cachedFilename, outputText);
+  return outputText;
+}
+
+/**
+ * @param {string} cachedFilename
+ * @param {string} outputText
+ * @return {Promise<void>}
+ */
+async function writeCache(cachedFilename, outputText) {
+  await mkdir(dirname(cachedFilename), { recursive: true });
+  // Tests run in parallel, so other processes may be caching the same file.
+  const tempFilename = `${cachedFilename}.${process.pid}.${threadId}.tmp`;
   try {
-    await mkdir(dirname(cachedFilename), { recursive: true });
-    const f = await open(cachedFilename + ".lock", "wx");
-    await f.writeFile(outputText, "utf-8");
-    await f.close();
-    await rename(cachedFilename + ".lock", cachedFilename);
+    await writeFile(tempFilename, outputText, "utf-8");
+    await rename(tempFilename, cachedFilename);
   } catch (err) {
-    if (err.code !== "EEXIST") {
+    await rm(tempFilename, { force: true });
+    // Windows refuses to replace a file which another process has open.
+    // It has the same content, so there is nothing left to do.
+    if (!["EPERM", "EACCES", "EBUSY"].includes(err.code)) {
       throw err;
     }
   }
-  return outputText;
 }
 
 /**
